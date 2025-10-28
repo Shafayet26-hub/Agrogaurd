@@ -1,0 +1,49 @@
+// C++ code
+//
+#include <Adafruit_LiquidCrystal.h>
+
+#include <LiquidCrystal_I2C.h>
+
+int Analogtemp = 0;
+
+int AnalogMousture = 0;
+
+int temp = 0;
+
+int mosture = 0;
+
+LiquidCrystal_I2C lcd_1(32, 16, 2);
+
+void setup()
+{
+  lcd_1.init();
+  pinMode(A1, INPUT);
+  pinMode(A0, INPUT);
+  pinMode(11, OUTPUT);
+
+  lcd_1.clear();
+  lcd_1.setBacklight(1);
+}
+
+void loop()
+{
+  AnalogMousture = analogRead(A1);
+  Analogtemp = analogRead(A0);
+  temp = map(Analogtemp, 20, 358, -40, 125);
+  mosture = map(AnalogMousture, 0, 876, 0, 100);
+  if (temp < 30 && mosture < 30) {
+    digitalWrite(11, HIGH);
+  } else {
+    digitalWrite(11, LOW);
+  }
+  lcd_1.clear();
+  lcd_1.setCursor(0, 0);
+  lcd_1.print("Temp");
+  lcd_1.setCursor(0, 1);
+  lcd_1.print(temp);
+  lcd_1.setCursor(10, 0);
+  lcd_1.print("SMousture");
+  lcd_1.setCursor(10, 1);
+  lcd_1.print(mosture);
+  delay(1000); // Wait for 1000 millisecond(s)
+}
